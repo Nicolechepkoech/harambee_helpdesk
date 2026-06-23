@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero-section"
+style="background-image: url('{{ url_for('static', filename='images/helpdesk-bg.png') }}');">
+
+    <h1>HARAMBEE ICT HELPDESK SYSTEM</h1>
+
+    <p>
+        REPORT, TRACK AND RESOLVE ICT ISSUES EFFICIENTLY
+    </p>
+
+    <a href="{{ url_for('login') }}">
+        <button class="login-btn">LOGIN TO SYSTEM</button>
+    </a>
+
+</div>
+
+
+<br>
+
+
+<div class="card">
+
+<h2>About the System</h2>
+
+<p>
+
+The Harambee ICT Help Desk System is a web-based
+platform designed to improve ICT service delivery
+within organizations.
+
+It enables staff members to report technical issues,
+track support requests and receive feedback while
+allowing ICT personnel to manage, assign and resolve
+tickets efficiently.
+
+</p>
+
+</div>
+
+
+<br>
+
+
+<h2 style="text-align:center;">
+SYSTEM FEATURES
+</h2>
+
+
+<div class="dashboard-cards">
+
+
+    <div class="stat-card">
+        <h3>📝 Incident Reporting</h3>
+        <p>Submit ICT issues electronically.</p>
+    </div>
+
+
+    <div class="stat-card">
+        <h3>📌 Ticket Tracking</h3>
+        <p>Monitor issue progress in real time.</p>
+    </div>
+
+
+    <div class="stat-card">
+        <h3>👨‍💻 Technician Assignment</h3>
+        <p>Assign support requests efficiently.</p>
+    </div>
+
+
+    <div class="stat-card">
+        <h3>📊 Reports & Analytics</h3>
+        <p>Generate management reports.</p>
+    </div>
+
+
+</div>
+
+
+
+<br>
+
+
+
+<div class="contact-section">
+
+
+<div class="card">
+
+<h2>HOW IT WORKS</h2>
+
+<ol>
+
+<li>Staff submits an ICT issue.</li>
+
+<li>ICT department receives the ticket.</li>
+
+<li>Technician is assigned.</li>
+
+<li>Issue is resolved.</li>
+
+<li>Staff receives feedback.</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>CONTACT ICT DEPARTMENT</h2>
+
+<p><strong>Email:</strong> harambeeict010@gmail.com </p>
+
+<p><strong>Phone:</strong> 22107</p>
+
+<p><strong>Location:</strong> Harambee House, Nairobi</p>
+
+</div>
+
+
+</div>
+
+
+{% endblock %}

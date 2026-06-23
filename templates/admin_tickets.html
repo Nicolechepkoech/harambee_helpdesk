@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h2>ICT Admin Dashboard</h2>
+
+
+<div class="dashboard-cards">
+
+
+<div class="stat-card">
+
+<h3>Total Tickets</h3>
+
+<p>
+{{ total }}
+</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<h3>Pending</h3>
+
+<p>
+{{ pending }}
+</p>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<h3>In Progress</h3>
+
+<p>
+{{ in_progress }}
+</p>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<h3>Resolved</h3>
+
+<p>
+{{ resolved }}
+</p>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<h3>Closed</h3>
+
+<p>
+{{ closed }}
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<br>
+
+<div class="card">
+
+    <h3>Ticket Status Overview</h3>
+
+        <canvas id="ticketChart"></canvas>
+
+
+</div>
+
+<div class="card">
+
+
+<a href="{{ url_for('reports') }}">
+
+<button>
+View Reports
+</button>
+
+</a>
+
+
+</div>
+
+
+<br>
+
+
+
+<div class="card">
+
+
+<h3>All Reported Issues</h3>
+
+    <form method="GET">
+
+
+<input
+type="text"
+name="search"
+placeholder="Search staff name">
+
+
+<select name="status">
+
+
+<option value="">
+All Status
+</option>
+
+
+<option value="Pending">
+Pending
+</option>
+
+
+<option value="In Progress">
+In Progress
+</option>
+
+
+<option value="Resolved">
+Resolved
+</option>
+
+
+<option value="Closed">
+Closed
+</option>
+
+
+</select>
+
+
+<button type="submit">
+
+Search
+
+</button>
+
+
+</form>
+
+
+<br>
+
+
+
+{% if tickets %}
+
+
+<table border="1" width="100%" cellpadding="10">
+
+
+<tr>
+
+<th>ID</th>
+<th>Staff</th>
+<th>Department</th>
+<th>Type</th>
+<th>Category</th>
+<th>Description</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Technician</th>
+<th>Solution</th>
+<th>Update</th>
+
+</tr>
+
+
+
+{% for ticket in tickets %}
+
+
+<tr>
+
+
+<td>
+{{ ticket.id }}
+</td>
+
+
+<td>
+{{ ticket.staff_name }}
+</td>
+
+
+<td>
+{{ ticket.department }}
+</td>
+
+
+<td>
+{{ ticket.issue_type }}
+</td>
+
+
+
+<td>
+{{ ticket.category }}
+</td>
+
+
+<td>
+{{ ticket.issue_description }}
+</td>
+
+
+<td>
+{{ ticket.status }}
+</td>
+
+
+<td>
+{{ ticket.priority }}
+</td>
+
+<td>
+
+{% if ticket.assigned_technician %}
+
+{{ ticket.assigned_technician }}
+
+{% else %}
+
+Not Assigned
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+{% if ticket.solution %}
+
+{{ ticket.solution }}
+
+{% else %}
+
+No solution yet
+
+{% endif %}
+
+
+</td>
+
+
+<td>
+
+
+<form method="POST"
+action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+
+<select name="status">
+
+
+<option>Pending</option>
+
+<option>In Progress</option>
+
+<option>Resolved</option>
+
+<option>Closed</option>
+
+
+</select>
+
+    <br><br>
+
+<select name="technician">
+
+<option value="">
+Select Technician
+</option>
+
+{% for technician in technicians %}
+
+<option value="{{ technician.name }}">
+{{ technician.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+    <br><br>
+
+<textarea name="solution"
+placeholder="Enter solution">
+
+</textarea>
+
+
+<br>
+
+
+<button type="submit">
+
+Update
+
+</button>
+
+
+</form>
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+{% else %}
+
+
+<p>No tickets available</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('ticketChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: [
+            'Pending',
+            'In Progress',
+            'Resolved',
+            'Closed'
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ pending }},
+                {{ in_progress }},
+                {{ resolved }},
+                {{ closed }}
+            ],
+
+            backgroundColor: [
+                '#f39c12',
+                '#3498db',
+                '#2ecc71',
+                '#95a5a6'
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

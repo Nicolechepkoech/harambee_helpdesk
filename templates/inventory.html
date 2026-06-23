@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="card">
+
+<h2>ICT Equipment Inventory Form</h2>
+
+
+<form method="POST">
+
+
+<label>Staff Name</label>
+
+<input
+type="text"
+name="staff_name"
+placeholder="Enter your name"
+required>
+
+
+
+<label>Designation</label>
+
+<input
+type="text"
+name="designation"
+placeholder="Your job title"
+required>
+
+
+
+
+<label>Office Number</label>
+
+<input
+type="text"
+name="office_number"
+placeholder="Office number"
+required>
+
+
+
+
+<label>Device Type</label>
+
+<select name="device_type">
+
+<option>Desktop Computer</option>
+
+<option>Laptop</option>
+
+<option>Printer</option>
+
+</select>
+
+
+
+
+<label>Serial Number</label>
+
+<input
+type="text"
+name="serial_number"
+placeholder="Enter serial number"
+required>
+
+
+
+
+<label>Model</label>
+
+<input
+type="text"
+name="model"
+placeholder="Device model"
+required>
+
+
+
+
+<label>Condition</label>
+
+
+<select name="condition">
+
+
+<option>Good</option>
+
+<option>Fair</option>
+
+<option>Needs Repair</option>
+
+<option>Faulty</option>
+
+
+</select>
+
+
+
+
+<button type="submit">
+
+Submit Inventory
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+{% endblock %}

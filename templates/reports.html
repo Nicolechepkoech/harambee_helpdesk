@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Management Reports Dashboard</h2>
+
+<div class="card">
+
+<h3>Ticket Statistics</h3>
+
+<p>Total Tickets: {{ total_tickets }}</p>
+
+<p>Internal Issues: {{ internal_issues }}</p>
+
+<p>External Issues: {{ external_issues }}</p>
+
+<p>Pending Tickets: {{ pending }}</p>
+
+<p>Resolved Tickets: {{ resolved }}</p>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>Technician Statistics</h3>
+
+<p>Total Technicians: {{ technicians }}</p>
+
+<p>Assigned Tickets: {{ assigned }}</p>
+
+<p>Unassigned Tickets: {{ unassigned }}</p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+
+
+
+<div class="card">
+
+
+<h2>
+Submit ICT Issue
+</h2>
+
+
+
+<form method="POST">
+
+
+
+<label>
+Staff Name
+</label>
+
+
+<input
+type="text"
+name="staff_name"
+required>
+
+
+
+<label>
+Office Number
+</label>
+
+
+<input
+type="text"
+name="office_number"
+required>
+
+
+
+<label>
+Department
+</label>
+
+
+<input
+type="text"
+name="department"
+required>
+
+
+
+
+<label>
+Issue Type
+</label>
+
+<select name="issue_type" required>
+
+<option value="">
+Select Issue Type
+</option>
+
+<option value="Internal">
+Internal Issue
+</option>
+
+<option value="External">
+External Issue
+</option>
+
+</select>
+
+
+<label>
+Issue Category
+</label>
+
+<select name="category" required>
+
+<optgroup label="Internal Issues">
+
+<option value="Computer Problem">
+Computer Problem
+</option>
+
+<option value="Printer Issue">
+Printer Issue
+</option>
+
+<option value="Software Installation">
+Software Installation
+</option>
+
+<option value="Network Connectivity">
+Network Connectivity
+</option>
+
+<option value="Email Issue">
+Email Issue
+</option>
+
+</optgroup>
+
+
+<optgroup label="External Issues">
+
+<option value="ISP Failure">
+ISP Failure
+</option>
+
+<option value="Vendor Support">
+Vendor Support
+</option>
+
+<option value="Third Party Software">
+Third Party Software
+</option>
+
+</optgroup>
+
+</select>
+
+<label>
+Priority
+</label>
+
+
+<select name="priority" required>
+
+
+<option value="Low">
+Low
+</option>
+
+
+<option value="Medium" selected>
+Medium
+</option>
+
+
+<option value="High">
+High
+</option>
+
+
+<option value="Critical">
+Critical
+</option>
+
+
+</select>
+
+<br><br>
+
+
+<label>
+Describe Problem
+</label>
+
+
+<textarea
+
+name="issue_description"
+
+rows="6"
+
+required>
+
+</textarea>
+
+
+
+
+<button type="submit">
+
+Submit Ticket
+
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+
+{% endblock %}

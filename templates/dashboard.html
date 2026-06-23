@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Welcome {{ username }}</h2>
+
+<p>Manage and track your ICT support requests.</p>
+
+<a href="{{ url_for('create_ticket') }}">
+    <button>Create New Ticket</button>
+</a>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>My Submitted Tickets</h3>
+
+{% if tickets %}
+
+<table border="1" width="100%" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Office Number</th>
+        <th>Department</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Issue Description</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Technician</th>
+        <th>Solution</th>
+        <th>Date Reported</th>
+    </tr>
+
+    {% for ticket in tickets %}
+
+    <tr>
+
+        <td>{{ ticket.id }}</td>
+
+        <td>{{ ticket.office_number }}</td>
+
+        <td>{{ ticket.department }}</td>
+
+        <td>{{ ticket.issue_type }}</td>
+
+        <td>{{ ticket.category }}</td>
+
+        <td>{{ ticket.issue_description }}</td>
+
+        <td>{{ ticket.status }}</td>
+
+        <td>
+            {{ ticket.priority }}
+        </td>
+
+        <td>
+
+             {% if ticket.assigned_technician %}
+
+                  {{ ticket.assigned_technician }}
+
+             {% else %}
+
+                  Awaiting Assignment
+
+             {% endif %}
+
+        </td>
+
+        <td>
+            {% if ticket.solution %}
+                {{ ticket.solution }}
+            {% else %}
+                Awaiting ICT Response
+            {% endif %}
+        </td>
+
+        <td>
+            {{ ticket.date_reported }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No tickets submitted yet.</p>
+
+{% endif %}
+
+</div>
+
+
+{% if current_user.role == "admin" %}
+
+<br>
+
+<div class="card">
+
+<h3>Admin Panel</h3>
+
+<p>You have administrator access.</p>
+
+
+<a href="{{ url_for('admin_tickets') }}">
+
+<button>
+Manage Tickets
+</button>
+
+</a>
+
+
+</div>
+
+{% endif %}
+
+
+{% endblock %}
