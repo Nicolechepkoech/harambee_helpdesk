@@ -186,7 +186,7 @@ Nicole Chepkoech
 
 University of Embu
 
-Bachelor of Science in Information Technology
+Bachelor of Science in Computer Science
 
 ## License
 
